@@ -1,12 +1,8 @@
+-- Grounded in algofeed (algofeed)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def algofeedQuotaCap : Nat := 10000
+def algofeedEpochUnit : Nat := 100000
+inductive AlgofeedStatus where
+  | verified | missingSignature | replayRejected | quotaExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
